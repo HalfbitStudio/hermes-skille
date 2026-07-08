@@ -68,7 +68,7 @@ Use `patch` for focused note changes when the current content gives you stable c
 
 **Credential file format (HTTPS, not SSH):**
 ```
-https://meron1122:<GITHUB_PAT>@github.com
+https://<your-username>:<GITHUB_PAT>@github.com
 ```
 The token is the GitHub Fine-Grained PAT (starts with `github_pat_`). This is what enables push. If push fails with `Authentication failed`, the credential file is missing or has wrong format — check `{vault}/.git/credentials` first.
 
@@ -100,10 +100,10 @@ bash ~/.hermes/scripts/obsidian-sync.sh
 ### Clone to new device
 
 ```bash
-git clone https://github.com/meron1122/Obsidian.git ~/Documents/Obsidian\ Vault
+git clone https://github.com/<your-username>/<your-vault-repo>.git ~/Documents/Obsidian\ Vault
 # On the new device, configure credential helper:
 git config credential.helper "store --file ~/.git-credentials"
-echo "https://meron1122:<PAT>@github.com" > ~/.git-credentials
+echo "https://<your-username>:<PAT>@github.com" > ~/.git-credentials
 chmod 600 ~/.git-credentials
 ```
 
